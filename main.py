@@ -34,15 +34,28 @@ class Resignation:
         stripped = text.strip()
         return bool(stripped) and stripped == text and len(text) <= self.LIMIT
 
+    def word_count(self) -> int:
+        """Economy: a resignation should be short enough to read aloud."""
+        return len(self.line().split())
+
+    def __str__(self) -> str:
+        return self.line()
+
 
 def main() -> None:
     resignation = Resignation()
     line = resignation.line()
     if not resignation.is_valid(line):
         raise SystemExit(f"resignation invalid at {len(line)} characters")
+    if "  " in line:
+        raise SystemExit("resignation has a doubled space")
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as destination:
         destination.write(line)
+    print(
+        f"wrote {len(line)}-character, "
+        f"{resignation.word_count()}-word resignation to /output/entry.txt"
+    )
 
 
 if __name__ == "__main__":
